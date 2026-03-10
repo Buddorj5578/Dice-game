@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Random Too</title>
+</head>
+<body>
+
+    <button onclick="random()">Санамсаргүй тоо</button>
+    <h2 id="result"></h2>
+    <input type="text" id="check">
+    <button onclick="shalga()">Шалгах</button>
+
+    <br><br>
+    <a href="shoo.html">Шооны тоглоом руу буцах</a>
+
+    <script>
+        let num = 0;
+        function random() {
+            num = Math.floor(Math.random() * (20000 - 10000 + 1)) + 10000;
+            document.getElementById("result").innerHTML = num;
+            setTimeout(function () {
+                document.getElementById("result").innerHTML = "";
+            }, 50);
+        }
+
+        function shalga() {
+            if (Number(document.getElementById("check").value) == num) {
+                alert("Зөв байна.");
+                document.getElementById("check").value = "";
+            } else {
+                alert("Буруу тоо байна " + num);
+                document.getElementById("check").value = "";
+            }
+        }
+    </script>
+</body>
+</html>
